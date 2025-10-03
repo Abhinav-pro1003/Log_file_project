@@ -1,0 +1,337 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage[rightcaption]{sidecap}
+\usepackage{verbatim}
+\usepackage[backend=bibtex]{biblatex}
+
+\usepackage [ a4paper , hmargin =1.2 in , bottom =1.5 in ] { geometry }
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Log-File Analysis}
+\rhead{Abhinav V}
+\fancyfoot[C]{Page \thepage}
+\addbibresource{resource.bib}
+\title{CS104 Project
+
+Log-File Analysis}
+\author{Abhinav V\\
+24B1007
+}
+\date{}
+\begin{document}
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+\clearpage
+\section{Introduction}
+This is a report of my project Log-File Analysis on the course CS104. It takes a Log file as input, 
+then generates a CSV file for the user to download.
+Based on the events and templates of the log-type, it generates some plots that the user can get to analyse and visualize. It also generates
+ a structured csv table based on the file where users can filter based on events and levels. The user can give some 
+desired time period to filter out their logs and observe it. User can also download their filtered log-file and plots. \\
+\\
+Based on this I have made my project to accept three types of logs:
+\begin{itemize}
+    \item Apache Logs
+    \item Syslog Logs
+    \item Android Logs
+\end{itemize}
+The folder Log\_file\_Project contains the followed files:
+\begin{itemize}
+    \item Log.py
+    \item Log.html
+    \item Apache.py
+    \item Apache.sh
+    \item Android.py
+    \item Android.sh
+    \item Android\_templates.csv
+    \item Linux.py
+    \item Linux.sh
+    \item Linux\_templates.csv
+    \item Project\_report.tex
+\end{itemize}
+All other files are for reference and comes after compilation. This could be deleted based on the preference of user.
+\section{Requirements}
+For this project I have used three external modules and four modules in python. The user is required to have any one of terminals like powershell,cmd,
+wsl(Ubuntu,Kali Linux). It is recommended to use wsl here as it runs the bash scripts faster where the user is required to run it for a file like 3k-5k lines.
+It could installed using powershell by command like 'wsl --install', followed by restarting system to download terminal like Ubuntu available in microsoft stores etc.\\
+\\
+\newpage
+\textbf{External Modules:}
+\begin{description}
+    \item[Numpy:] This could be installed by running 'pip install numpy' in powershell or 'pip3 install numpy' in wsl.
+    \item[Matplotlib:] This also could be installed by running 'pip install matplotlib' or 'pip3 install matplotlib' in wsl.
+    \item[Flask:] This also could be installed by running 'pip install flask' or 'pip3 install flask' in wsl.
+\end{description}
+\textbf{Internal Modules(No need to Install):}
+\begin{itemize}
+    \item os module
+    \item csv module
+    \item re module
+\end{itemize}
+\section{Running Instructions}
+\begin{enumerate} 
+    \item To run applicaton, user need to open Ubuntu(wsl) terminal in editors like "Visual Studio Code"(VSC).
+    \item Open the downloaded folder Log\_file\_project in VSC.
+    \item Run the python script Log.py, then 'Ctrl + Click' the link "http://127.0.0.1:5000".
+    \item It would direct you to Log.html page where one can upload the Log-File to generate their respective CSV file.
+    \item Initially it reqires you to select the type of Log-File from the drop down,which you are going to upload. I have made the project only for Apache,Android,Linux log files.
+    \item Later Click "Next" button to get your customized options for plots and table.
+    \item Click "Choose File" button to upload the required log file.
+    \item Set the custom fields like Month,Date,Time,Year,Micro-Seconds to filter your log-file based on it to display only the required information.
+    \item Click "Upload" button, then wait for the page to respond a message.
+    \item Then open "plot.html" and "table.html" on the same folder "Log\_file\_project" to see the generated plots and table respectively.
+\end{enumerate}
+\section{Website Layout}
+\subsection{Log.html}
+
+This the page is where user can upload their log-file. It takes type of log-file and custom values like Month,Date,Year,Time,Micro-Sec.
+
+\begin{flushleft}
+    If it is not given by the user it assumes some default values and generates the \textbf{"plot.html"} and \textbf{"table.html"}.\\
+Here the user need to fill the type of log-file else it assumes \textbf{"Apache"} as the file format and may display error message as \textbf{"The file uploaded is Invalid."} incase it is not 
+Appache.
+\end{flushleft}
+It is mandatory for the user to \textbf{click "Next"} button so the application can run based on the file format else the window will not run further by displaying error.
+\begin{flushleft}
+    Onclicking Next button, it takes custom inputs based on the type of file, it is used to filter out their log-files based on the time-period.\\
+Later it has \textbf{Upload} button to run the application on their file.
+\end{flushleft}
+It also displays message \textbf{"The file has been successfully uploaded"} if the file format is correct else it shows
+\textbf{"The file uploaded is invalid".}
+\subsection{Table.html}
+This is the page displays the generated \textbf{"CSV Table"} for the log-file.
+Where the header row has contains "Line No.,Month,Date,Time,Content,Event,Template" etc
+\begin{flushleft}
+    Remaining rows says what template that each line of log file matches and the corresponding event. It displays corresponding 
+    time, month, line number of the lines on seperate columns. By default lines are arranged based
+    on their line number of the uploaded file. 
+\end{flushleft}
+This page contains \textbf{Download File} button to download the CSV file generated which contains Month,Time,Line number,Content,Event ID, template 
+that each line matches seperated by commas.\\
+User can also download their relevent information by providing the custom inputs in Log.html.
+\begin{flushleft}
+    There is a option called \textbf{Filter} which I have developed only for \textbf{Apache} files where
+    user can filter table based on \textbf{Event Id(E1-E6)} and \textbf{Level(Notice,Error)}.
+\end{flushleft}
+\subsection{Plot.html}
+It displays three plots \textbf{"Line Graph, Pie Graph, Bar Graph"} based on the CSV file generated.\\
+User can also download the generated plots as \textbf{"Line.jpg,Pie.jpg,Bar.jpg"}.\\
+
+\begin{flushleft}
+    \textbf{Appache File} plots generated are:
+    \begin{description}
+        \item[Line Plot:] It is \emph{Number of Events Vs Time}   
+        \item[Pie Graph:] It is says percentage of each \emph{Levels} in file. 
+        \item[Bar Graph:] It is \emph{Frequency Vs Events} 
+    \end{description}
+\end{flushleft}
+
+\begin{flushleft}
+    \textbf{Android File} plots generated are:
+    \begin{description}
+        \item[Line Plot:] It is \emph{Number of Events Vs Time}   
+        \item[Pie Graph:] It is says percentage of each \emph{Levels} in file. 
+        \item[Bar Graph:] It is \emph{Frequency Vs Components} 
+    \end{description}
+\end{flushleft}
+
+\begin{flushleft}
+    \textbf{Linux File} plots generated are:
+    \begin{description}
+        \item[Line Plot:] It is \emph{Number of Events Vs Time}   
+        \item[Pie Graph:] It is says percentage of each \emph{Levels} in file. 
+        \item[Bar Graph:] It is \emph{Frequency Vs Components} 
+    \end{description}
+\end{flushleft}
+
+
+\section{Modules}
+I used three External Modules(Installed) they are:
+
+\subsection{Numpy:}
+It helps to loop over long arrays with more efficiency. It is used in ploting graph, find frequency of Events and Components.
+\subsection{Matplotlib:} 
+It is used to generate the custom plots for the user to visualize and analyse the data of log-file, save the desired plots.
+\subsection{Flask:} 
+It is used to link the html page with python script, access the uploaded file, debug the errors in html and python. It also used to get custom inputs.  
+I referred links \cite{1},\cite{2} and \cite{3} 
+
+\begin{flushleft}
+    Other than this I have also used Modules like:
+\end{flushleft}
+
+\subsection{Subprocess:} 
+It helps to run a python script or bash script without opening terminal and access the output in the parent script.\\
+I referred \cite{7} to know about this module.
+\subsection{OS:} 
+It helps to get the relative path of the uploaded file.
+\subsection{RE:} 
+it is used to get number of lines that matches the required pattern. 
+\subsection{CSV:} 
+It is used to seperate fields that are seperated by commas and return a list. (Used only for Android and Linux files) \\
+I referred \cite{5} and \cite{6} to get to know about CSV.
+
+\section{Directory Structure}
+\subsection{Log.py}
+It contains functions like:
+\subsubsection{index()}
+Function index() uses flask module to render the html file "Log.html" as a string.
+\subsubsection{upload\_file()}
+Function upload\_file() returns whether the uploaded file is invalid based on the file format else it returns
+that the file is uploaded. It copies the uploaded file into Lod\_file\_project directory to run the bash
+script on it by subprocess module.\\
+Based on the output of bash file it says lof file as valid or not, If valid it runs the corresponding python script
+on the CSV file generated(temp.csv)\\
+It also contains the template for plot.html and table.html where it is written into a file after running the python script.\\
+It sends the custom inputs set by user as a string for the bash script to filter the log-file based on the time-period.
+\subsection{Log.html}
+\subsubsection{file\_change()}
+This function is called after clicking the \textbf{"Next"} button. Based on the type of file
+it appends the custom features for the user to filter their file.\\
+For \textbf{Apache} file format it appends input type number for \textbf{year} into division blocks div1, div2. If it is not set it takes default values
+like \textbf{1950} and \textbf{2050}.These could be increased by step of 1.\\
+For \textbf{Android} file format it appends input type number for \textbf{microsec} into division blocks div1, div2.Their defalt values are \textbf{0}. Here step size is also 1.
+This is done as custom features of Apache,Android and Linux are different whereas features like month, date, time are common for all.\\
+Thus the user must use "Next" button after setting type of file if not it sends an empty string(not default) for the bash script
+which terminates with error.
+\subsection{Apache.py}
+It reads the CSV file generated(\textbf{temp.csv}), where the lines are is delimited using split by commas. Later on 
+it is looped over the list generated by split based on the field number, the number of levels like notice and error is counted.
+Using \textbf{findall} function in re the number events like \textbf{E1,E2...E6} is counted in list fre.\\
+On looping in fields the html string is appended with the content of field orderly to make a structured table.
+Then its appended with table,body,html tags to close the html string which is used to append it to the file \textbf{"table.html"} using open file.\\
+
+eve\_date is a dictionary whose keys are of format date/month/year,time(eg:12/06/2001,10:34:56) their corresponding values
+says the number of events in that second.This count is also found by looping on fields.\\
+sorted\_sec is also a dictionary where it uses sorted function to sort its keys based on seconds. By use of lambda function 
+we sort it based on year first if any tie happens in year, it is later sorted based on months,later by date and till the seconds.
+Here we use split to seperate each fields like year,month,date,hour,minutes and seconds.\\
+Later these lists,keys,values are converted to numpy arrays for plots.By matplotlib we plot the graphs set titles,labels,
+and save the figure as jpg. clf function in matplotlib.plyplot is used to clear the before plots interfering the current plot.
+xtixks is used to skip the elements in x-axis by a preffered step to avoid crowding.
+
+\subsection{Apache.sh}
+It takes three inputs uploaded file, from time and to time as strings.
+Here I used sed to match the templates with unique regex for each event and piped to awk 
+to check the file format is valid or not.\\ awk is also used to filter the required lines, it takes 
+from time as f string and to time as t string. Later they are splited into arrays by "," as delimiter. Month is mapped
+to a number, time is splitted into a array by ":" as delimiter.Then I compared whether the
+year lies on the time period specified, if it is equal to any of extreme years then months is compared and this 
+cyle is repeated till the seconds. In any point of loop if it disobeys filter is set to 0 so, the line is ignored later. \\
+The variable is\_valid says whether the file is valid or not, by checking the pattern of each line if violated then at any line it is set to zero to "print the file as invalid".\\
+I referred \cite{4} to complete bash script.
+\subsection{Android.py}
+Here it uses CSV module to seperate the fields in the generated temp.csv file by commas. Later these contents are
+appended into html string with tr td tags to make new row and seperate the columns based on the fields.\\
+traffic is a dictionary whose keys are of format month-date,time(eg:12-08,10:09:06) corresponding values
+are the number of events in that second.This then sorted based on the same method used in Appache.py over the keys(sorted\_traffic).\\
+component is a dictionary that maps the components and its frequency. level is also dictionary that maps levels and frequency.
+reader function in csv is used to read the csv file and loop over it based on the fields, this has advantage where if the strings
+in content contain commas, which when normally by split function breaks the strings of content enclosed by double quotes.\\
+Then the lists are converted to numpy array then plotted using matplotlib.
+All other functions used in matplotlib are same as the one used in Appache.py.
+\subsection{Android.sh}
+It also takes three arguements file,from time, to time. sed is used to match first 6 fields and replace the
+space with commas. It is then piped into awk to check validity of file by checking number of fields in each line.\\
+The strings are then delimited same as Appache.sh to filter the lines that lie in the time period. This file loops
+over the lines of Android\_templates.csv, where in each line templates and event is extracted. In template "$<*$" field is replaced to match any character by using sed.
+Later in template we escape characters like [],* etc so as to match the lines with grep. Then these lines are
+appended with event and template to file called "c.csv". Which then by sorting line numbers we get "temp.csv".
+Then the unwanted files like a.csv,b.csv,c.csv are cleaned.\\
+I referred \cite{4} to complete bash script.
+\subsection{Android\_templates.csv}
+This contains the 166 events and their corresponding templates delimited by commas.This is used to loop over
+its lines in Android.sh to make regex to match the lines and get their events.
+\subsection{Linux.py}
+This script is similar to Android.py, as it uses CSV to delimit the fields. traffic dictionary stores the frequency of events on a second,
+level dictionary stores the frequency of levels,component dictionary stores the frequency of the components.
+Same as in other scripts this too converts the lists then to numpy array for plots in matplotlib.
+\subsection{Linux.sh}
+This script also same as Android but here it takes templates from "Linux\_templates.csv".
+There were exceptions where I handled E16 and E79 seperately as the matched lines of event in E15,E17 etc also, so their 
+regex ended with "\$".\\
+I referred \cite{4} to complete bash script.
+\subsection{Linux\_templates.csv}
+This contains the 118 events and their corresponding templates delimited by commas.This is used to loop over
+its lines in Linux.sh to make regex to match the lines and get their events.
+\section{Basic and Advanced Features}
+\subsection{Filter}
+This option is present in table.html where user can filter table based on events and levels.
+This is done using javascript where onclick filter button function is called to hide the td element based on input
+sent by the user.
+Refer to image \ref{c}.
+\subsection{Download Files}
+The user is given a option to download the files and plots containing relevent information by "Download" button.
+This is done using href and a tag of html.
+Refer to image \ref{c} and \ref{d}.
+\subsection{Custom Time Period}
+The user is given a option to filter the file with time period that they wanted which is set in "log.html".
+By using input in html we can get year,time as input and by select tag we can make a drop down of months.\\
+Refer to image \ref{a}.
+\subsection{Type of Log-File}
+The user can upload any of three log files Apache,Android and Syslogs.\\
+Refer to image \ref{b}
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[t]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./images/month.png}
+        \caption{Custom Time Period}
+        \label{a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{./images/Filetype.png}
+        \caption{Type of File}
+        \label{b}
+    \end{subfigure}
+    \label{fig:combined}
+\end{figure}
+\clearpage
+\begin{figure}[h!]
+    \centering 
+    \includegraphics[width=0.75\textwidth]{./images/Downloadfile.png}
+    \caption{Filtering Table and Download File} 
+    \label{c} 
+\end{figure}
+\begin{figure}[h!]
+    \centering 
+    \includegraphics[width=0.75\textwidth]{./images/PlotDownload.png}
+    \caption{Download File} 
+    \label{d} 
+\end{figure}
+\section{Project Journey}
+\subsection{Key Learning}
+\begin{itemize}
+    \item I learnt how to use modules like flask,csv and re.
+    \item I got stronger in area like regex,sed and python. I referred \cite{9}.
+    \item It helped me to generate many plots by matplotlib, learnt more on dictionaries and sorting.
+    \item I learnt that always looping over lines doesn't help to be efficient after doing sed and awk. I referred \cite{12}
+\end{itemize}
+\subsection{Challenges}
+\begin{itemize}
+    \item Finding a general regex for all lines to match with thier events in Android and Linux logs. Fixed by replacing "$<*>$" with ".*" and refering \cite{8}.
+    \item Filtering the lines based on the from and to time given by user. Fixed by sorting from year to seconds and refering \cite{11}.
+    \item In Android and Linux logs the content string also contains some commas so delimiting was difficult. Fixed by using CSV module.
+    \item Making the plots and html page more beautiful. Fixed by xticks,tightplot and refering \cite{10}
+\end{itemize}
+\printbibliography
+\end{document}

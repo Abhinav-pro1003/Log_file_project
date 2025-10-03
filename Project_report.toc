@@ -1,0 +1,37 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}Requirements}{3}{section.2}%
+\contentsline {section}{\numberline {3}Running Instructions}{4}{section.3}%
+\contentsline {section}{\numberline {4}Website Layout}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Log.html}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Table.html}{5}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Plot.html}{5}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Modules}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Numpy:}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Matplotlib:}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Flask:}{6}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Subprocess:}{6}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}OS:}{6}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}RE:}{6}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}CSV:}{6}{subsection.5.7}%
+\contentsline {section}{\numberline {6}Directory Structure}{6}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Log.py}{6}{subsection.6.1}%
+\contentsline {subsubsection}{\numberline {6.1.1}index()}{6}{subsubsection.6.1.1}%
+\contentsline {subsubsection}{\numberline {6.1.2}upload\_file()}{7}{subsubsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.2}Log.html}{7}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}file\_change()}{7}{subsubsection.6.2.1}%
+\contentsline {subsection}{\numberline {6.3}Apache.py}{7}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Apache.sh}{7}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Android.py}{8}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Android.sh}{8}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Android\_templates.csv}{8}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Linux.py}{8}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.9}Linux.sh}{8}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}Linux\_templates.csv}{9}{subsection.6.10}%
+\contentsline {section}{\numberline {7}Basic and Advanced Features}{9}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Filter}{9}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Download Files}{9}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Custom Time Period}{9}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Type of Log-File}{9}{subsection.7.4}%
+\contentsline {section}{\numberline {8}Project Journey}{10}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Key Learning}{10}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Challenges}{11}{subsection.8.2}%

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Log-File Analysis</title>
+        <style>
+            h1,h2,h3 {
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            h1 {
+                color: #2c3e50;
+            }
+            body {
+                background-color: lightgoldenrodyellow;
+                font-family: Arial, Helvetica, sans-serif;
+                padding: 10px;
+            }
+            form {
+                background-color: lightgray;
+                border: 2px solid ;
+                border-radius: 18px;
+                padding: 30px;
+                margin: auto;
+                max-width: 580px;
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 30px auto;
+                box-shadow: 0px 4px 10px;
+            }
+            #file {
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-size: 0.9em;
+            }
+            .file {
+                font-size: 1.2em;
+            }
+            button {
+                background-color: #007BFF;
+                border-radius: 4px;
+                padding: 6px;
+                color: yellow;
+                cursor: pointer;
+                font-size: 1em;
+                border: none;
+            }
+            button:hover {
+                background-color: green;
+                transform: scale(1.05);
+            }
+            #message {
+                text-align: center;
+                margin-top: 20px;
+                font-style: italic;
+                color: green;
+            }
+            input[type="file"],input[type="number"],input[type="time"],select {
+                padding: 8px;
+                border-radius: 4px;
+                border: 1px solid black;
+            }
+            input[type="file"] {
+                border: none;
+                background-color: white;
+            }
+            #next {
+                margin-left: 350px;
+                height: 35px;
+            }
+        </style>   
+        <script>
+            function file_change() {
+                const t=document.getElementsByName("type")[0].value;
+                if(t==="Apache") {
+                    document.getElementById("box1").innerHTML+=
+                        '<label for="custom1">Year:</label>' + '<input type="number" name="custom1" min="1950" max="2050" step="1" value="1950">';
+                    document.getElementById("box2").innerHTML+=
+                        '<label for="custom2">Year:</label>' + '<input type="number" name="custom2" min="1950" max="2050" step="1" value="2050">'
+                }
+                if(t==="Android") {
+                    document.getElementById("box1").innerHTML+=
+                        '<label for="custom1">Milli Second:</label>' + '<input type="number" name="custom1" min="000" max="999" step="1" value="000">';   
+                    document.getElementById("box2").innerHTML+=
+                        '<label for="custom2">Milli Second:</label>' + '<input type="number" name="custom2" min="000" max="999" step="1" value="000">';
+                }
+
+            }
+            function table() {
+            window.location.href = '/table';  // Redirect to the table page
+        }
+        </script>     
+    </head>
+    <body>
+        <h1>Log-File Analysis</h1>
+        <h2>CS104 Project</h2>
+        <h3>Abhinav V</h3>
+        <br><br>
+        <form method="post" action="/upload" enctype="multipart/form-data">
+            <label for="type" class="file" style="font-weight: bold;">Type of Log-File:</label>
+            <br>
+            <br>
+            <select name="type">
+                    <option selected>Apache</option>
+                    <option>Syslog</option>
+                    <option>Android</option>
+            </select>
+            <button type="button" value="Next" id="next" onclick="file_change()">Next</button>
+            <br>
+            <br>
+            <br>
+            <label for="file" style="font-weight: bold;" class="file">Select Files:</label>
+            <br>
+            <br>
+            <input id="file" type="file" accept=".log" name="Log-File"><br><br>
+            <div id="box1">
+            <p style="font-weight: bold;" class="file">From:</p>
+            <label for="month1">Month:</label>
+            <select name="month1">
+                <option selected>Jan</option>
+                <option>Feb</option>
+                <option>Mar</option>
+                <option>Apr</option>
+                <option>May</option>
+                <option>Jun</option>
+                <option>Jul</option>
+                <option>Aug</option>
+                <option>Sep</option>
+                <option>Oct</option>
+                <option>Nov</option>
+                <option>Dec</option>
+            </select> 
+            <label for="date1">Date:</label>
+            <input type="number" name="date1" min="1" max="31" step="1" value="1">
+            <label for="time1">Time:</label>
+            <input type="time" name="time1" step="1" value="00:00:00">
+            </div>
+            <div id="box2">
+            <p style="font-weight: bold;" class="file">To:</p>
+            <label for="month2">Month:</label>
+            <select name="month2">
+                <option>Jan</option>
+                <option>Feb</option>
+                <option>Mar</option>
+                <option>Apr</option>
+                <option>May</option>
+                <option>Jun</option>
+                <option>Jul</option>
+                <option>Aug</option>
+                <option>Sep</option>
+                <option>Oct</option>
+                <option>Nov</option>
+                <option selected>Dec</option>
+            </select> 
+            <label for="date2">Date:</label>
+            <input type="number" name="date2" min="1" max="31" step="1" value="31">
+            <label for="time2">Time:</label>
+            <input type="time" name="time2" step="1" value="00:00:00">
+            </div>
+            <br>
+            <br>
+            <button type="submit" value="Upload">Upload</button>
+        </form>
+        <p id="message">
+            {{ message }}<br><br>
+        </p>
+    </body>
+</html>

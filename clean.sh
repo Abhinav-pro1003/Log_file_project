@@ -1,0 +1,1 @@
+rm -f plot.html table.html Pie.jpg Bar.jpg Line.jpg temp.csv
